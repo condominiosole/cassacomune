@@ -1,48 +1,84 @@
 {
-  "generato_il": "2026-11-03T12:47:33+01:00",
-  "saldo_cassa": 106.5,
-  "totale_versamenti": 279.65,
-  "totale_spese": 173.15,
+  "generato_il": "2026-11-30T19:56:54+01:00",
+  "saldo_cassa": 53.5,
+  "totale_versamenti": 290.91,
+  "totale_spese": 237.41,
   "numero_partecipanti": 6,
   "partecipanti": [
     {
       "nome": "CESCO",
-      "versato": 29.65,
-      "consumato": 28.86,
-      "saldo": 0.79
+      "versato": 40.91,
+      "consumato": 39.57,
+      "saldo": 1.34
     },
     {
       "nome": "MANU",
       "versato": 50.0,
-      "consumato": 28.86,
-      "saldo": 21.14
+      "consumato": 39.57,
+      "saldo": 10.43
     },
     {
       "nome": "MATTEO",
       "versato": 50.0,
-      "consumato": 28.86,
-      "saldo": 21.14
+      "consumato": 39.57,
+      "saldo": 10.43
     },
     {
       "nome": "FRANCA",
       "versato": 50.0,
-      "consumato": 28.86,
-      "saldo": 21.14
+      "consumato": 39.57,
+      "saldo": 10.43
     },
     {
       "nome": "ALE",
       "versato": 50.0,
-      "consumato": 28.86,
-      "saldo": 21.14
+      "consumato": 39.57,
+      "saldo": 10.43
     },
     {
       "nome": "MARINELLA",
       "versato": 50.0,
-      "consumato": 28.86,
-      "saldo": 21.14
+      "consumato": 39.57,
+      "saldo": 10.43
     }
   ],
   "ultime_spese": [
+    {
+      "data": "2026-11-30",
+      "descrizione": "BOLLETTA LUCE",
+      "categoria": "",
+      "importo": 41.08,
+      "pagato_da": "CESCO",
+      "partecipanti": [
+        "CESCO",
+        "ALE",
+        "MANU",
+        "MATTEO",
+        "MARINELLA",
+        "FRANCA"
+      ],
+      "numero_partecipanti": 6,
+      "quota_per_partecipante": 6.85,
+      "note": ""
+    },
+    {
+      "data": "2026-10-30",
+      "descrizione": "BOLLETTA LUCE",
+      "categoria": "",
+      "importo": 23.18,
+      "pagato_da": "CESCO",
+      "partecipanti": [
+        "CESCO",
+        "ALE",
+        "MANU",
+        "MATTEO",
+        "MARINELLA",
+        "FRANCA"
+      ],
+      "numero_partecipanti": 6,
+      "quota_per_partecipante": 3.86,
+      "note": ""
+    },
     {
       "data": "2026-10-02",
       "descrizione": "BOLLETTA LUCE",
