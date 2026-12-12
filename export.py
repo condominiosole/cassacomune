@@ -268,6 +268,7 @@ def export_ods(ods_path: Path, json_path: Path) -> dict:
 
     paid = {name: 0.0 for name in participant_order}
     total_versamenti = 0.0
+    versamenti_records = []
 
     for row in versamenti:
         name = normalize_name(row.get("Partecipante", ""))
@@ -285,7 +286,13 @@ def export_ods(ods_path: Path, json_path: Path) -> dict:
             paid[name] += amount
 
         total_versamenti += amount
-
+        if name:
+            versamenti_records.append({
+                "data": normalize_date(row.get("Data", "")),
+                "partecipante": name,
+                "importo": round_money(amount),
+                "note": row.get("Note", "").strip(),
+            })
     partecipanti = []
     for name in participant_order:
         versato = paid.get(name, 0.0)
@@ -313,6 +320,7 @@ def export_ods(ods_path: Path, json_path: Path) -> dict:
         "totale_spese": round_money(total_spese),
         "numero_partecipanti": len(partecipanti),
         "partecipanti": partecipanti,
+        "versamenti": versamenti_records,
         "ultime_spese": movement_records,
     }
 
