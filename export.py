@@ -204,14 +204,23 @@ def export_ods(ods_path: Path, json_path: Path) -> dict:
     movimenti = require_sheet(sheets, "Movimenti")
     versamenti = require_sheet(sheets, "Versamenti")
 
-    # Partecipanti: usiamo l'ordine del foglio Partecipanti quando presente.
+    # Partecipanti: manteniamo tutti i nomi per i conteggi storici.
+    # La colonna Attivo determina chi appare nella dashboard.
     participant_order = []
+    active_names = set()
+
     if "Partecipanti" in sheets:
         participant_rows = rows_to_dicts(sheets["Partecipanti"])
+
         for row in participant_rows:
             name = normalize_name(row.get("Nome", ""))
+            attivo = normalize_name(row.get("Attivo", "Sì")).lower()
+
             if name and name not in participant_order:
                 participant_order.append(name)
+
+            if name and attivo in ("si", "sì", "yes", "1", "true"):
+                active_names.add(name)
 
     # Aggiunge eventuali nomi presenti nei versamenti o nelle spese.
     for row in versamenti:
@@ -295,6 +304,10 @@ def export_ods(ods_path: Path, json_path: Path) -> dict:
             })
     partecipanti = []
     for name in participant_order:
+        if name not in active_names:
+            continue
+
+
         versato = paid.get(name, 0.0)
         consumato = consumed.get(name, 0.0)
         saldo = versato - consumato
